@@ -39,6 +39,30 @@ flowchart TD
 7. Tested with EICAR and verified the enriched alert and successful MISP sighting.
 
 ## Detection rules
+
+**Configuration:** [misp_file_hashes.xml](rules/misp_file_hashes.xml) — the six XML rules reproduced from the lab report, based on the upstream MISP integration.
+
+Deploy on the Wazuh Manager (replace the existing copy rather than installing duplicate rule IDs):
+
+```bash
+sudo cp rules/misp_file_hashes.xml /var/ossec/etc/rules/misp_file_hashes.xml
+sudo chown root:wazuh /var/ossec/etc/rules/misp_file_hashes.xml
+sudo chmod 640 /var/ossec/etc/rules/misp_file_hashes.xml
+sudo /var/ossec/bin/wazuh-analysisd -t
+# Restart only after successful validation
+sudo systemctl restart wazuh-manager
+```
+
+The central detection rule is `100802`, which generates a Level 12 alert when MISP returns `found=1`.
+
+```xml
+  <rule id="100802" level="12">
+    <if_sid>100800</if_sid>
+    <field name="misp_file_hashes.found">1</field>
+    <description>MISP: file hash matched</description>
+  </rule>
+```
+
 | Rule | Level | Description |
 | --- | ---: | --- |
 | 554 | — | File added to the system |
