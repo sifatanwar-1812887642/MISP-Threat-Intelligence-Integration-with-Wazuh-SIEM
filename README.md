@@ -86,8 +86,16 @@ The central detection rule is `100802`, which generates a Level 12 alert when MI
 ### Wazuh dashboard
 The original lab screenshot (integration guide, page 7) shows one matching alert using the filter `rule.id:100802`, from agent `ubuntu-target-10.0.2.7`, with description **MISP: file hash matched** and severity **12**.
 
+![Wazuh dashboard showing Rule 100802 and Level 12 severity](screenshots/wazuh-rule-100802.png)
+
+*Figure 1 — Actual Wazuh dashboard detection from the EICAR validation lab.*
+
 ### Enriched alert details
 The second original screenshot (integration guide, page 8) shows `agent.id=003`, `data.integration=misp_file_hashes`, `data.misp_file_hashes.found=1`, and the associated MISP event and file hash fields.
+
+![MISP enriched alert document details](screenshots/misp-alert-details.png)
+
+*Figure 2 — Actual alert details showing the MISP IOC match and associated file hashes.*
 
 ## Documentation
 - [MISP installation guide](docs/misp-installation.md)
